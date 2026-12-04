@@ -1,8 +1,9 @@
 {
+  "actorOutputSchemaVersion": 1,
   "title": "MoreHuurwoningen / Channable woningrecord",
   "type": "object",
   "schemaVersion": 1,
-  "properties": {
+  "properties":   {
     "id": {
       "type": [
         "string",
