@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "title": "MoreHuurwoningen Funda dataset",
   "fields": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$schema": "http://json-schema.org/draft-07/schema#",
     "title": "MoreHuurwoningen Funda woningrecord voor Channable",
     "description": "Gestructureerde Funda-woninggegevens met MoreHuurwoningen- en Channable-veldaliassen. WordPress-specifieke IDs en bestandspaden worden niet verzonnen.",
     "type": "object",
