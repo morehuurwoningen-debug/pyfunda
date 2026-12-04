@@ -4,9 +4,9 @@ Deze private Apify Actor gebruikt de bestaande Python-client in deze repository 
 
 ## Gebruik
 
-1. Kies een Funda-locatie, bijvoorbeeld `amsterdam` of `almere`.
+1. Laat de locatie leeg om **heel Nederland** te doorzoeken, of vul een plaats in om lokaal te zoeken.
 2. Kies `Huur`, `Koop` of `Verkocht`.
-3. Stel filters in en begin met maximaal 3 tot 10 resultaten.
+3. Stel filters in. `maxItems` staat standaard op 5.000; verlaag dit voor een korte technische test.
 4. Laat `Volledige woningdetails ophalen` ingeschakeld voor kenmerken en foto's.
 5. Start de run en controleer de dataset voordat je de limiet verhoogt.
 
@@ -18,7 +18,7 @@ De Actor slaat geen onbewerkte API-response of verborgen sessiegegevens op.
 
 ## Verzoekfrequentie en kosten
 
-De Actor gebruikt standaard één worker en een pauze van één seconde tussen verzoeken. Volledige details veroorzaken extra Funda-verzoeken. Begin daarom met een kleine run. De Actor maakt geen betaalde proxykeuze automatisch en gebruikt geen proxyconfiguratie die de onderliggende pyfunda-client niet ondersteunt.
+De Actor gebruikt standaard één worker en een pauze van één seconde tussen verzoeken. Volledige details veroorzaken extra Funda-verzoeken. Een landelijke run tot 5.000 woningen kan daardoor langere tijd duren. De Actor maakt geen betaalde proxykeuze automatisch en gebruikt geen proxyconfiguratie die de onderliggende pyfunda-client niet ondersteunt.
 
 ## Belangrijke gebruiksvoorwaarden
 
