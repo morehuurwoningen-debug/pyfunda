@@ -1,15 +1,15 @@
 {
   "title": "MoreHuurwoningen Funda Scraper",
-  "description": "Zoek huur- of koopwoningen op Funda. Begin met een beperkte maxItems-waarde om de verbinding en gegevenskwaliteit te controleren.",
+  "description": "Doorzoek Funda landelijk of kies optioneel een plaats. Laat Locatie leeg voor heel Nederland.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "location": {
       "title": "Locatie",
       "type": "string",
-      "description": "Plaatsnaam of Funda-gebieds-ID, bijvoorbeeld amsterdam of almere.",
+      "description": "Optioneel: plaatsnaam of Funda-gebieds-ID. Laat leeg om heel Nederland te doorzoeken.",
       "editor": "textfield",
-      "default": "amsterdam"
+      "default": ""
     },
     "category": {
       "title": "Aanbod",
@@ -31,10 +31,10 @@
     "maxItems": {
       "title": "Maximum aantal woningen",
       "type": "integer",
-      "description": "Begrenzing per run. Maximum 300 om onbedoeld grote runs te voorkomen.",
+      "description": "Maximum aantal woningen per run. Voor een landelijke zoekopdracht kan dit tot 5.000 worden ingesteld.",
       "minimum": 1,
-      "maximum": 300,
-      "default": 30
+      "maximum": 5000,
+      "default": 5000
     },
     "fetchDetails": {
       "title": "Volledige woningdetails ophalen",
@@ -195,7 +195,5 @@
       "description": "Maximum aantal retries bij tijdelijke netwerk- of serverfouten."
     }
   },
-  "required": [
-    "location"
-  ]
+  "required": []
 }
