@@ -17,7 +17,7 @@ from funda.exceptions import ListingNotFound
 
 
 PAGE_SIZE = 15
-MAX_ITEMS_LIMIT = 300
+MAX_ITEMS_LIMIT = 5000
 
 
 def _integer(value: Any, name: str, *, minimum: int, maximum: int) -> int:
@@ -317,9 +317,9 @@ def _serialize_listing(listing: Any) -> dict[str, Any]:
 
 
 def _collect_listings(actor_input: dict[str, Any]) -> list[dict[str, Any]]:
-    location = str(actor_input.get("location") or "").strip()
-    if not location:
-        raise ValueError("Vul een Funda-locatie in, bijvoorbeeld 'amsterdam'.")
+    location_value = str(actor_input.get("location") or "").strip()
+    # An empty location intentionally means a nationwide Funda search.
+    location = location_value or None
 
     category = str(actor_input.get("category") or "rent").strip().lower()
     if category not in {"rent", "buy", "sold"}:
@@ -377,8 +377,8 @@ async def main() -> None:
                 raise ValueError("De Actor-input moet een JSON-object zijn.")
 
             Actor.log.info(
-                "Funda-zoekopdracht gestart voor locatie '%s'.",
-                actor_input.get("location", ""),
+                "Funda-zoekopdracht gestart voor %s.",
+                location or "heel Nederland",
             )
             records = await asyncio.to_thread(_collect_listings, actor_input)
 
