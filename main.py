@@ -336,11 +336,14 @@ def _collect_listings(actor_input: dict[str, Any]) -> list[dict[str, Any]]:
     filters = _build_filters(actor_input)
     records: list[dict[str, Any]] = []
 
+    proxy_url = actor_input.get("_proxyUrl")
+
     with Funda(
         timeout=30,
         max_retries=max_retries,
         retry_backoff=1.0,
         min_request_interval=interval,
+        proxy_url=proxy_url,
     ) as client:
         summaries = list(
             client.iter_search(
@@ -376,8 +379,16 @@ async def main() -> None:
             if not isinstance(actor_input, dict):
                 raise ValueError("De Actor-input moet een JSON-object zijn.")
 
+            proxy_configuration = await Actor.create_proxy_configuration()
+            if proxy_configuration is None:
+                raise RuntimeError(
+                    "Apify Proxy is niet beschikbaar voor deze Actor-run. "
+                    "Activeer Apify Proxy of configureer een toegestane proxy."
+                )
+            actor_input["_proxyUrl"] = await proxy_configuration.new_url()
+
             Actor.log.info(
-                "Funda-zoekopdracht gestart voor %s.",
+                "Funda-zoekopdracht gestart voor %s via Apify Proxy.",
                 str(actor_input.get("location") or "").strip() or "heel Nederland",
             )
             records = await asyncio.to_thread(_collect_listings, actor_input)
