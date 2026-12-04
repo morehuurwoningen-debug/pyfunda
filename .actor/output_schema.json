@@ -576,6 +576,69 @@
         "null"
       ],
       "description": "Woonoppervlakte in vierkante meters."
+    },
+    "algemeen_intro_tekst": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda."
+    },
+    "algemeen_intro_titel": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda."
+    },
+    "blog_intro": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda."
+    },
+    "cmplz_hide_cookiebanner": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda."
+    },
+    "commentstatus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda."
+    },
+    "logo_link": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda."
+    },
+    "tbgroot_tekst": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda."
+    },
+    "tbgroot_titel": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda."
+    },
+    "template": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda."
     }
   }
 }

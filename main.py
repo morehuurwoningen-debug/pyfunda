@@ -178,7 +178,8 @@ def _serialize_listing(listing: Any) -> dict[str, Any]:
     description = _normalise_text(record.get("description")) or None
     listing_url = _normalise_text(urls.get("full")) or None
     characteristics = _characteristic_map(record.get("characteristics"))
-    title = _normalise_text(record.get("title") or address.get("title")) or street or "Huurwoning"
+    address_title = _normalise_text(record.get("title") or address.get("title") or street)
+    title = ", ".join(part for part in (address_title, city) if part) or "Woning"
     photo_fields = _photo_data(media, title)
 
     bathroom_value = _find_characteristic(
@@ -235,9 +236,18 @@ def _serialize_listing(listing: Any) -> dict[str, Any]:
         "date": publication_date,
         "postmodifieddate": None,
         "posttype": "woning",
-        "category": "woning",
+        "category": None,
         "brand": None,
         "authorid": None,
+        "algemeen_intro_tekst": None,
+        "algemeen_intro_titel": None,
+        "blog_intro": None,
+        "cmplz_hide_cookiebanner": None,
+        "commentstatus": None,
+        "logo_link": None,
+        "tbgroot_tekst": None,
+        "tbgroot_titel": None,
+        "template": None,
         "currency": "EUR" if amount is not None else None,
         "price": amount,
         "huurprijs": amount if offering_type == "rent" else None,
@@ -246,7 +256,7 @@ def _serialize_listing(listing: Any) -> dict[str, Any]:
         "city": city,
         "plaats": province_city,
         "province": province,
-        "region": province,
+        "region": None,
         "postcode": postcode,
         "postcode_kort": postcode_short,
         "street": street,
@@ -278,7 +288,7 @@ def _serialize_listing(listing: Any) -> dict[str, Any]:
         "woning_plaats": city,
         "woning_postcode": postcode,
         "woning_provincie": province,
-        "woning_regio": province,
+        "woning_regio": None,
         "woning_schuur": storage,
         "woning_soort": property_type,
         "woning_status": status,

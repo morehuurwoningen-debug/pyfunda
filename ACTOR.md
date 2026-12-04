@@ -1,21 +1,25 @@
 # MoreHuurwoningen Funda Scraper
 
-Deze Apify Actor gebruikt de bestaande pyfunda-client en levert zowel de oorspronkelijke gestructureerde woninggegevens als expliciete veldnamen die aansluiten op de bestaande MoreHuurwoningen.nl / Channable-feed.
+Deze private Apify Actor gebruikt de bestaande Python-client in deze repository om Funda-zoekresultaten op te halen en als gestructureerde records in de Apify-default-dataset op te slaan.
 
-## Startinstellingen
-- Locatie: bijvoorbeeld Amsterdam of Almere
-- Aanbod: huur, koop of verkocht
-- Begin met 3 tot 10 resultaten
-- Volledige details ingeschakeld
-- Maximaal acht foto's per woning
+## Gebruik
 
-## Channable-velden
-De Actor levert onder meer `huurprijs`, `rental_price`, `woning_huurprijs`, `woning_woonoppervlakte`, `woning_aantal_badkamers`, `woning_aantal_kamers`, `woning_aantal_slaapkamers`, `woning_postcode`, `postcode_kort`, `woning_straat`, `woning_plaats`, `woning_provincie`, `woning_energielabel`, `woning_beschrijving_kort`, `woning_beschrijving_lang`, `hoofdfoto`, `foto_1` t/m `foto_12`, `image_link`, `additional_image_link`, `imagesalttext`, `imagescaption` en `imagesfilename`.
+1. Kies een Funda-locatie, bijvoorbeeld `amsterdam` of `almere`.
+2. Kies `Huur`, `Koop` of `Verkocht`.
+3. Stel filters in en begin met maximaal 3 tot 10 resultaten.
+4. Laat `Volledige woningdetails ophalen` ingeschakeld voor kenmerken en foto's.
+5. Start de run en controleer de dataset voordat je de limiet verhoogt.
 
-Foto-URL's worden als maximaal acht afzonderlijke velden en als de bestaande Channable-compatibele `||`-lijst aangeleverd. WordPress-media-ID's, WordPress-bestandspaden, MoreHuurwoningen-post-ID's en velden die niet uit Funda komen worden bewust leeg gelaten; de Actor verzint deze waarden niet.
+## Gegevens
 
-## Uitvoering en kostenbeheersing
-De standaard run is begrensd op 30 resultaten, met maximaal 300 per run, één worker en een configureerbare pauze van minimaal 0,5 seconde. Het ophalen van volledige details veroorzaakt extra verzoeken.
+De output bevat gescheiden adresvelden, prijs, woonoppervlakte, inhoud, kamers, slaapkamers, woningkenmerken, beschrijving, URL en maximaal acht foto's per woning. De geneste objecten uit pyfunda blijven behouden; de belangrijkste velden zijn daarnaast op recordniveau beschikbaar.
 
-## Bron en licentie
-Deze Actor gebruikt de bestaande pyfunda-bibliotheek. Funda kan niet-gedocumenteerde API's wijzigen of blokkeren. Gebruik de Actor volgens toepasselijke voorwaarden en wetgeving. Controleer de AGPL-3.0-or-later-licentie voordat je de bibliotheek distribueert of als onderdeel van een commerciële dienst aanbiedt.
+De Actor slaat geen onbewerkte API-response of verborgen sessiegegevens op.
+
+## Verzoekfrequentie en kosten
+
+De Actor gebruikt standaard één worker en een pauze van één seconde tussen verzoeken. Volledige details veroorzaken extra Funda-verzoeken. Begin daarom met een kleine run. De Actor maakt geen betaalde proxykeuze automatisch en gebruikt geen proxyconfiguratie die de onderliggende pyfunda-client niet ondersteunt.
+
+## Belangrijke gebruiksvoorwaarden
+
+Dit project gebruikt pyfunda, een onofficiële client voor niet-gedocumenteerde Funda-app-API's. Funda kan deze API's wijzigen of blokkeren. Gebruik de Actor alleen op een manier die voldoet aan de toepasselijke voorwaarden en wetgeving. Controleer ook de AGPL-3.0-or-later-licentie van de onderliggende bibliotheek voordat je deze code distribueert of als onderdeel van een commerciële dienst aanbiedt.
