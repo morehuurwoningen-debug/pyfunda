@@ -378,7 +378,7 @@ async def main() -> None:
 
             Actor.log.info(
                 "Funda-zoekopdracht gestart voor %s.",
-                location or "heel Nederland",
+                str(actor_input.get("location") or "").strip() or "heel Nederland",
             )
             records = await asyncio.to_thread(_collect_listings, actor_input)
 
