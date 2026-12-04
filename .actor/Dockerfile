@@ -7,7 +7,7 @@ COPY pyproject.toml README.md ./
 COPY funda ./funda
 RUN pip install --no-cache-dir .
 
-# Apify SDK is included in the official Apify Python base image.
+# The Apify SDK is installed from the project's declared dependencies above.
 COPY main.py ./main.py
 
 CMD ["python", "main.py"]
