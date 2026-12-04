@@ -6,6 +6,7 @@ import asyncio
 import html
 import math
 import re
+import traceback
 from pathlib import PurePosixPath
 from typing import Any
 from urllib.parse import unquote, urlsplit
@@ -370,21 +371,33 @@ def _collect_listings(actor_input: dict[str, Any]) -> list[dict[str, Any]]:
 
 async def main() -> None:
     async with Actor:
-        actor_input = await Actor.get_input() or {}
-        if not isinstance(actor_input, dict):
-            raise ValueError("De Actor-input moet een JSON-object zijn.")
+        try:
+            actor_input = await Actor.get_input() or {}
+            if not isinstance(actor_input, dict):
+                raise ValueError("De Actor-input moet een JSON-object zijn.")
 
-        Actor.log.info("Funda-zoekopdracht gestart voor locatie '%s'.", actor_input.get("location", ""))
-        records = await asyncio.to_thread(_collect_listings, actor_input)
+            Actor.log.info(
+                "Funda-zoekopdracht gestart voor locatie '%s'.",
+                actor_input.get("location", ""),
+            )
+            records = await asyncio.to_thread(_collect_listings, actor_input)
 
-        if not records:
-            Actor.log.warning("De zoekopdracht heeft geen advertenties opgeleverd.")
-            return
+            if not records:
+                Actor.log.warning("De zoekopdracht heeft geen advertenties opgeleverd.")
+                return
 
-        for offset in range(0, len(records), 25):
-            await Actor.push_data(records[offset : offset + 25])
+            for offset in range(0, len(records), 25):
+                await Actor.push_data(records[offset : offset + 25])
 
-        Actor.log.info("%s Funda-advertenties opgeslagen in de dataset.", len(records))
+            Actor.log.info("%s Funda-advertenties opgeslagen in de dataset.", len(records))
+        except Exception as exc:
+            error_details = traceback.format_exc()
+            Actor.log.exception("Funda Scraper is onverwacht gestopt: %s", exc)
+            try:
+                await Actor.set_value("ERROR", error_details, content_type="text/plain")
+            except Exception:
+                Actor.log.exception("Kon de foutdetails niet opslaan in de Key-Value Store.")
+            raise
 
 
 if __name__ == "__main__":
