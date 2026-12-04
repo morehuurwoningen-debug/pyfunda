@@ -1,13 +1,13 @@
 {
   "title": "MoreHuurwoningen Funda Scraper",
-  "description": "Zoek huur- of koopwoningen op Funda. Begin met een beperkte maxItems-waarde om de verbinding en gegevenskwaliteit te controleren.",
+  "description": "Zoek huur- of koopwoningen op Funda en lever woninggegevens aan in een structuur die aansluit op de bestaande MoreHuurwoningen- en Channable-velden.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "location": {
       "title": "Locatie",
       "type": "string",
-      "description": "Plaatsnaam of Funda-gebieds-ID, bijvoorbeeld amsterdam of almere.",
+      "description": "Plaatsnaam of Funda-gebieds-ID, bijvoorbeeld Amsterdam of Almere.",
       "editor": "textfield",
       "default": "amsterdam"
     },
@@ -16,14 +16,22 @@
       "type": "string",
       "description": "Kies huurwoningen, koopwoningen of verkochte woningen.",
       "editor": "select",
-      "enum": ["rent", "buy", "sold"],
-      "enumTitles": ["Huur", "Koop", "Verkocht"],
+      "enum": [
+        "rent",
+        "buy",
+        "sold"
+      ],
+      "enumTitles": [
+        "Huur",
+        "Koop",
+        "Verkocht"
+      ],
       "default": "rent"
     },
     "maxItems": {
       "title": "Maximum aantal woningen",
       "type": "integer",
-      "description": "Begrenzing per run. Maximum 300 om onbedoeld grote runs te voorkomen.",
+      "description": "Maximum aantal woningen per run. Beperkt tot 300 om onverwachte kosten te voorkomen.",
       "minimum": 1,
       "maximum": 300,
       "default": 30
@@ -31,107 +39,163 @@
     "fetchDetails": {
       "title": "Volledige woningdetails ophalen",
       "type": "boolean",
-      "description": "Haalt per zoekresultaat de detailgegevens op, waaronder kenmerken en beschikbare media. Dit veroorzaakt extra verzoeken.",
+      "description": "Haal per woning de detailpagina op voor kenmerken, beschrijving, foto's en overige beschikbare gegevens. Dit veroorzaakt extra verzoeken.",
       "default": true
     },
     "minPrice": {
       "title": "Minimale prijs",
       "type": "integer",
+      "description": "Ondergrens van de huur- of koopprijs in euro's.",
       "minimum": 0
     },
     "maxPrice": {
       "title": "Maximale prijs",
       "type": "integer",
+      "description": "Bovengrens van de huur- of koopprijs in euro's.",
       "minimum": 0
     },
     "minArea": {
-      "title": "Minimale woonoppervlakte (m²)",
+      "title": "Minimale woonoppervlakte",
       "type": "integer",
+      "description": "Minimale woonoppervlakte in vierkante meters.",
       "minimum": 0
     },
     "maxArea": {
-      "title": "Maximale woonoppervlakte (m²)",
+      "title": "Maximale woonoppervlakte",
       "type": "integer",
+      "description": "Maximale woonoppervlakte in vierkante meters.",
       "minimum": 0
     },
     "minRooms": {
       "title": "Minimaal aantal kamers",
       "type": "integer",
+      "description": "Minimum aantal kamers.",
       "minimum": 0
     },
     "maxRooms": {
       "title": "Maximaal aantal kamers",
       "type": "integer",
+      "description": "Maximum aantal kamers.",
       "minimum": 0
     },
     "minBedrooms": {
       "title": "Minimaal aantal slaapkamers",
       "type": "integer",
+      "description": "Minimum aantal slaapkamers.",
       "minimum": 0
     },
     "maxBedrooms": {
       "title": "Maximaal aantal slaapkamers",
       "type": "integer",
+      "description": "Maximum aantal slaapkamers.",
       "minimum": 0
     },
     "objectType": {
       "title": "Woningtype",
       "type": "array",
-      "description": "Laat leeg voor alle ondersteunde woningtypen.",
+      "description": "Filter op woningtype. Laat leeg om alle ondersteunde woningtypen mee te nemen.",
       "editor": "select",
       "items": {
         "type": "string",
-        "enum": ["house", "apartment"]
+        "enum": [
+          "house",
+          "apartment"
+        ]
       },
       "uniqueItems": true
     },
     "energyLabel": {
       "title": "Energielabel",
       "type": "array",
+      "description": "Filter op een of meer energielabels. Laat leeg om niet op energielabel te filteren.",
       "editor": "select",
       "items": {
         "type": "string",
-        "enum": ["A++++", "A+++", "A++", "A+", "A", "B", "C", "D", "E", "F", "G"]
+        "enum": [
+          "A++++",
+          "A+++",
+          "A++",
+          "A+",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ]
       },
       "uniqueItems": true
     },
     "constructionType": {
       "title": "Soort bouw",
       "type": "string",
+      "description": "Filter op bestaande bouw of nieuwbouw.",
       "editor": "select",
-      "enum": ["existing", "new"],
-      "enumTitles": ["Bestaande bouw", "Nieuwbouw"]
+      "enum": [
+        "existing",
+        "new"
+      ],
+      "enumTitles": [
+        "Bestaande bouw",
+        "Nieuwbouw"
+      ]
     },
     "status": {
       "title": "Beschikbaarheid",
       "type": "string",
+      "description": "Filter op beschikbare woningen of woningen in onderhandeling.",
       "editor": "select",
-      "enum": ["available", "negotiations"],
-      "enumTitles": ["Beschikbaar", "Onderhandeling"]
+      "enum": [
+        "available",
+        "negotiations"
+      ],
+      "enumTitles": [
+        "Beschikbaar",
+        "Onderhandeling"
+      ]
     },
     "sort": {
       "title": "Sortering",
       "type": "string",
+      "description": "Bepaal de sorteervolgorde van de Funda-zoekresultaten.",
       "editor": "select",
-      "enum": ["newest", "oldest", "price_asc", "price_desc", "area_asc", "area_desc"],
-      "enumTitles": ["Nieuwste eerst", "Oudste eerst", "Prijs oplopend", "Prijs aflopend", "Oppervlakte oplopend", "Oppervlakte aflopend"],
+      "enum": [
+        "newest",
+        "oldest",
+        "price_asc",
+        "price_desc",
+        "area_asc",
+        "area_desc"
+      ],
+      "enumTitles": [
+        "Nieuwste eerst",
+        "Oudste eerst",
+        "Prijs oplopend",
+        "Prijs aflopend",
+        "Oppervlakte oplopend",
+        "Oppervlakte aflopend"
+      ],
       "default": "newest"
     },
     "requestIntervalSeconds": {
-      "title": "Pauze tussen verzoeken (seconden)",
+      "title": "Pauze tussen verzoeken",
       "type": "number",
-      "description": "Beperkt de verzoekfrequentie. Houd een rustige instelling aan.",
+      "description": "Aantal seconden pauze tussen verzoeken aan Funda. Een rustige instelling beperkt de belasting.",
       "minimum": 0.5,
       "maximum": 5,
       "default": 1
     },
     "maxRetries": {
-      "title": "Maximaal aantal retries",
+      "title": "Maximaal aantal nieuwe pogingen",
       "type": "integer",
+      "description": "Maximum aantal retries bij tijdelijke netwerk- of serverfouten.",
       "minimum": 0,
       "maximum": 3,
       "default": 2
     }
   },
-  "required": ["location"]
+  "required": [
+    "location"
+  ]
 }
