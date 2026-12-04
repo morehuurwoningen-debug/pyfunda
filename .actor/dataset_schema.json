@@ -1,0 +1,1365 @@
+{
+  "actorSpecification": 1,
+  "title": "MoreHuurwoningen Funda dataset",
+  "fields": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "MoreHuurwoningen Funda woningrecord voor Channable",
+    "description": "Gestructureerde Funda-woninggegevens met MoreHuurwoningen- en Channable-veldaliassen. WordPress-specifieke IDs en bestandspaden worden niet verzonnen.",
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Unieke Funda-advertentie-ID; geen MoreHuurwoningen WordPress-post-ID.",
+        "title": "id"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Titel of adres van de woning.",
+        "title": "title"
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Woningbeschrijving zoals door Funda aangeleverd.",
+        "title": "description"
+      },
+      "excerpt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Beschrijving voor een korte samenvatting.",
+        "title": "excerpt"
+      },
+      "content": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "HTML-paragraaf met de beschrijving.",
+        "title": "content"
+      },
+      "link": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van de Funda-woning.",
+        "title": "link"
+      },
+      "slug": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Slug afgeleid van de Funda-URL.",
+        "title": "slug"
+      },
+      "date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Publicatiedatum op Funda.",
+        "title": "date"
+      },
+      "postmodifieddate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Niet door Funda pyfunda aangeleverd.",
+        "title": "postmodifieddate"
+      },
+      "posttype": {
+        "type": "string",
+        "description": "Vast posttype woning.",
+        "title": "posttype"
+      },
+      "category": {
+        "type": "string",
+        "description": "Feedcategorie woning.",
+        "title": "category"
+      },
+      "brand": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Niet beschikbaar in de Funda-bron.",
+        "title": "brand"
+      },
+      "authorid": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "WordPress-auteur-ID is niet beschikbaar in de Funda-bron.",
+        "title": "authorid"
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Valutacode EUR wanneer een prijs beschikbaar is.",
+        "title": "currency"
+      },
+      "price": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Prijs in euro's.",
+        "title": "price"
+      },
+      "huurprijs": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Huurprijs in euro's voor huurwoningen.",
+        "title": "huurprijs"
+      },
+      "rental_price": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Huurprijs in euro's voor huurwoningen.",
+        "title": "rental price"
+      },
+      "woning_huurprijs": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Huurprijs in euro's voor huurwoningen.",
+        "title": "woning huurprijs"
+      },
+      "city": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Plaatsnaam.",
+        "title": "city"
+      },
+      "plaats": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Provincie en plaats, indien beide beschikbaar.",
+        "title": "plaats"
+      },
+      "province": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Provincie.",
+        "title": "province"
+      },
+      "region": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Regio; momenteel gevuld met de provincie indien bekend.",
+        "title": "region"
+      },
+      "postcode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Postcode met spatie.",
+        "title": "postcode"
+      },
+      "postcode_kort": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Postcode zonder spatie.",
+        "title": "postcode kort"
+      },
+      "street": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Straat, huisnummer en eventuele toevoeging.",
+        "title": "street"
+      },
+      "living_area": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Woonoppervlakte in vierkante meters.",
+        "title": "living area"
+      },
+      "volume": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Inhoud in kubieke meters.",
+        "title": "volume"
+      },
+      "rooms": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Aantal kamers.",
+        "title": "rooms"
+      },
+      "bedrooms": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Aantal slaapkamers.",
+        "title": "bedrooms"
+      },
+      "bathrooms": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Aantal badkamers indien als kenmerk beschikbaar.",
+        "title": "bathrooms"
+      },
+      "property_type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Woningobjecttype zoals door Funda aangeleverd.",
+        "title": "property type"
+      },
+      "energy_label": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Energielabel.",
+        "title": "energy label"
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Beschikbaarheidsstatus.",
+        "title": "status"
+      },
+      "location_type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Niet afzonderlijk beschikbaar in de Funda-bron.",
+        "title": "location type"
+      },
+      "parking": {
+        "type": [
+          "string",
+          "null",
+          "integer"
+        ],
+        "description": "Parkeerinformatie indien beschikbaar als woningkenmerk.",
+        "title": "parking"
+      },
+      "aantal_fotos": {
+        "type": "integer",
+        "description": "Aantal beschikbare foto's, maximaal acht.",
+        "title": "aantal fotos"
+      },
+      "hoofdfoto": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van de eerste woningfoto.",
+        "title": "hoofdfoto"
+      },
+      "image_link": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Alle foto-URL's gescheiden door ||, passend bij de bestaande Channable-feed.",
+        "title": "image link"
+      },
+      "additional_image_link": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Foto-URL's na de hoofdfoto, gescheiden door ||.",
+        "title": "additional image link"
+      },
+      "imagesalttext": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Alt-teksten voor foto's, gescheiden door ||.",
+        "title": "imagesalttext"
+      },
+      "imagescaption": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Bijschriften voor foto's, gescheiden door ||.",
+        "title": "imagescaption"
+      },
+      "imagesfilename": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Bestandsnamen afgeleid uit de foto-URL's, gescheiden door ||.",
+        "title": "imagesfilename"
+      },
+      "imagesid": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "WordPress-media-ID's zijn niet beschikbaar in de Funda-bron.",
+        "title": "imagesid"
+      },
+      "imagespath": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Serverbestandspaden zijn niet beschikbaar in de Funda-bron.",
+        "title": "imagespath"
+      },
+      "imagestitle": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Fototitels afgeleid uit de bestandsnamen, gescheiden door ||.",
+        "title": "imagestitle"
+      },
+      "foto_1": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van foto 1.",
+        "title": "foto 1"
+      },
+      "foto_2": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van foto 2.",
+        "title": "foto 2"
+      },
+      "foto_3": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van foto 3.",
+        "title": "foto 3"
+      },
+      "foto_4": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van foto 4.",
+        "title": "foto 4"
+      },
+      "foto_5": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van foto 5.",
+        "title": "foto 5"
+      },
+      "foto_6": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van foto 6.",
+        "title": "foto 6"
+      },
+      "foto_7": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van foto 7.",
+        "title": "foto 7"
+      },
+      "foto_8": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van foto 8.",
+        "title": "foto 8"
+      },
+      "foto_9": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van foto 9.",
+        "title": "foto 9"
+      },
+      "foto_10": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van foto 10.",
+        "title": "foto 10"
+      },
+      "foto_11": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van foto 11.",
+        "title": "foto 11"
+      },
+      "foto_12": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL van foto 12.",
+        "title": "foto 12"
+      },
+      "woning_aangebodensinds": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Publicatiedatum op Funda.",
+        "title": "woning aangebodensinds"
+      },
+      "woning_aantal_badkamers": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Aantal badkamers indien als kenmerk beschikbaar.",
+        "title": "woning aantal badkamers"
+      },
+      "woning_aantal_kamers": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Aantal kamers.",
+        "title": "woning aantal kamers"
+      },
+      "woning_aantal_slaapkamers": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Aantal slaapkamers.",
+        "title": "woning aantal slaapkamers"
+      },
+      "woning_beschrijving_kort": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Woningbeschrijving voor het korte beschrijvingsveld.",
+        "title": "woning beschrijving kort"
+      },
+      "woning_beschrijving_lang": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Woningbeschrijving voor het lange beschrijvingsveld.",
+        "title": "woning beschrijving lang"
+      },
+      "woning_bouw": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Soort bouw.",
+        "title": "woning bouw"
+      },
+      "woning_energielabel": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Energielabel.",
+        "title": "woning energielabel"
+      },
+      "woning_inhoud": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Inhoud in kubieke meters.",
+        "title": "woning inhoud"
+      },
+      "woning_isolatie": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Isolatiekenmerk indien beschikbaar.",
+        "title": "woning isolatie"
+      },
+      "woning_kamerofwoning": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Niet afzonderlijk beschikbaar in de Funda-bron.",
+        "title": "woning kamerofwoning"
+      },
+      "woning_latitude": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Breedtegraad.",
+        "title": "woning latitude"
+      },
+      "woning_longitude": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Lengtegraad.",
+        "title": "woning longitude"
+      },
+      "woning_ligging": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Ligging indien als kenmerk beschikbaar.",
+        "title": "woning ligging"
+      },
+      "woning_parkeren": {
+        "type": [
+          "string",
+          "null",
+          "integer"
+        ],
+        "description": "Parkeerinformatie indien als kenmerk beschikbaar.",
+        "title": "woning parkeren"
+      },
+      "woning_plaats": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Plaatsnaam.",
+        "title": "woning plaats"
+      },
+      "woning_postcode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Postcode met spatie.",
+        "title": "woning postcode"
+      },
+      "woning_provincie": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Provincie.",
+        "title": "woning provincie"
+      },
+      "woning_regio": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Regio; momenteel gevuld met provincie indien bekend.",
+        "title": "woning regio"
+      },
+      "woning_schuur": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Schuur- of bergingsinformatie indien beschikbaar.",
+        "title": "woning schuur"
+      },
+      "woning_soort": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Woningobjecttype.",
+        "title": "woning soort"
+      },
+      "woning_status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Beschikbaarheidsstatus.",
+        "title": "woning status"
+      },
+      "woning_straat": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Straat, huisnummer en eventuele toevoeging.",
+        "title": "woning straat"
+      },
+      "woning_type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Woningtype.",
+        "title": "woning type"
+      },
+      "woning_uitgelichteafbeelding": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "WordPress-media-ID is niet beschikbaar vanuit Funda.",
+        "title": "woning uitgelichteafbeelding"
+      },
+      "woning_woonoppervlakte": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Woonoppervlakte in vierkante meters.",
+        "title": "woning woonoppervlakte"
+      },
+      "algemeen_intro_tekst": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda.",
+        "title": "algemeen intro tekst"
+      },
+      "algemeen_intro_titel": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda.",
+        "title": "algemeen intro titel"
+      },
+      "blog_intro": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda.",
+        "title": "blog intro"
+      },
+      "cmplz_hide_cookiebanner": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda.",
+        "title": "cmplz hide cookiebanner"
+      },
+      "commentstatus": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda.",
+        "title": "commentstatus"
+      },
+      "logo_link": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda.",
+        "title": "logo link"
+      },
+      "tbgroot_tekst": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda.",
+        "title": "tbgroot tekst"
+      },
+      "tbgroot_titel": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda.",
+        "title": "tbgroot titel"
+      },
+      "template": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "WordPress- of MoreHuurwoningen-siteveld; niet beschikbaar als woninggegeven bij Funda.",
+        "title": "template"
+      },
+      "description_title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Aanvullende titel van de woningbeschrijving.",
+        "title": "description title"
+      },
+      "price_formatted": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Door Funda geformatteerde prijsweergave.",
+        "title": "price formatted"
+      },
+      "offering_type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Aanbodsoort zoals rent, buy of sold.",
+        "title": "offering type"
+      },
+      "construction_year": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Bouwjaar van de woning indien beschikbaar.",
+        "title": "construction year"
+      },
+      "construction_type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Soort bouw zoals door Funda aangeleverd.",
+        "title": "construction type"
+      },
+      "house_type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Woningtype zoals door Funda aangeleverd.",
+        "title": "house type"
+      },
+      "broker_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Naam van de makelaar.",
+        "title": "broker name"
+      },
+      "broker_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Funda-ID van de makelaar.",
+        "title": "broker id"
+      },
+      "broker_office_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Funda-ID van het makelaarskantoor.",
+        "title": "broker office id"
+      },
+      "photo_urls": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "string"
+        },
+        "description": "Lijst met maximaal acht foto-URL's.",
+        "title": "photo urls"
+      },
+      "photos": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "object"
+        },
+        "description": "Ruwe foto-objecten uit de Funda-bron, maximaal acht.",
+        "title": "photos"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Woningen – Channable export",
+      "description": "Alle beschikbare velden van ieder Funda-woningrecord.",
+      "transformation": {
+        "fields": [
+          "id",
+          "title",
+          "description",
+          "excerpt",
+          "content",
+          "link",
+          "slug",
+          "date",
+          "postmodifieddate",
+          "posttype",
+          "category",
+          "brand",
+          "authorid",
+          "currency",
+          "price",
+          "huurprijs",
+          "rental_price",
+          "woning_huurprijs",
+          "city",
+          "plaats",
+          "province",
+          "region",
+          "postcode",
+          "postcode_kort",
+          "street",
+          "living_area",
+          "volume",
+          "rooms",
+          "bedrooms",
+          "bathrooms",
+          "property_type",
+          "energy_label",
+          "status",
+          "location_type",
+          "parking",
+          "aantal_fotos",
+          "hoofdfoto",
+          "image_link",
+          "additional_image_link",
+          "imagesalttext",
+          "imagescaption",
+          "imagesfilename",
+          "imagesid",
+          "imagespath",
+          "imagestitle",
+          "foto_1",
+          "foto_2",
+          "foto_3",
+          "foto_4",
+          "foto_5",
+          "foto_6",
+          "foto_7",
+          "foto_8",
+          "foto_9",
+          "foto_10",
+          "foto_11",
+          "foto_12",
+          "woning_aangebodensinds",
+          "woning_aantal_badkamers",
+          "woning_aantal_kamers",
+          "woning_aantal_slaapkamers",
+          "woning_beschrijving_kort",
+          "woning_beschrijving_lang",
+          "woning_bouw",
+          "woning_energielabel",
+          "woning_inhoud",
+          "woning_isolatie",
+          "woning_kamerofwoning",
+          "woning_latitude",
+          "woning_longitude",
+          "woning_ligging",
+          "woning_parkeren",
+          "woning_plaats",
+          "woning_postcode",
+          "woning_provincie",
+          "woning_regio",
+          "woning_schuur",
+          "woning_soort",
+          "woning_status",
+          "woning_straat",
+          "woning_type",
+          "woning_uitgelichteafbeelding",
+          "woning_woonoppervlakte",
+          "algemeen_intro_tekst",
+          "algemeen_intro_titel",
+          "blog_intro",
+          "cmplz_hide_cookiebanner",
+          "commentstatus",
+          "logo_link",
+          "tbgroot_tekst",
+          "tbgroot_titel",
+          "template",
+          "description_title",
+          "price_formatted",
+          "offering_type",
+          "construction_year",
+          "construction_type",
+          "house_type",
+          "broker_name",
+          "broker_id",
+          "broker_office_id",
+          "photo_urls",
+          "photos"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "id": {
+            "label": "id",
+            "format": "text"
+          },
+          "title": {
+            "label": "title",
+            "format": "text"
+          },
+          "description": {
+            "label": "description",
+            "format": "text"
+          },
+          "excerpt": {
+            "label": "excerpt",
+            "format": "text"
+          },
+          "content": {
+            "label": "content",
+            "format": "text"
+          },
+          "link": {
+            "label": "link",
+            "format": "link"
+          },
+          "slug": {
+            "label": "slug",
+            "format": "text"
+          },
+          "date": {
+            "label": "date",
+            "format": "text"
+          },
+          "postmodifieddate": {
+            "label": "postmodifieddate",
+            "format": "text"
+          },
+          "posttype": {
+            "label": "posttype",
+            "format": "text"
+          },
+          "category": {
+            "label": "category",
+            "format": "text"
+          },
+          "brand": {
+            "label": "brand",
+            "format": "text"
+          },
+          "authorid": {
+            "label": "authorid",
+            "format": "text"
+          },
+          "currency": {
+            "label": "currency",
+            "format": "text"
+          },
+          "price": {
+            "label": "price",
+            "format": "number"
+          },
+          "huurprijs": {
+            "label": "huurprijs",
+            "format": "number"
+          },
+          "rental_price": {
+            "label": "rental price",
+            "format": "number"
+          },
+          "woning_huurprijs": {
+            "label": "woning huurprijs",
+            "format": "number"
+          },
+          "city": {
+            "label": "city",
+            "format": "text"
+          },
+          "plaats": {
+            "label": "plaats",
+            "format": "text"
+          },
+          "province": {
+            "label": "province",
+            "format": "text"
+          },
+          "region": {
+            "label": "region",
+            "format": "text"
+          },
+          "postcode": {
+            "label": "postcode",
+            "format": "text"
+          },
+          "postcode_kort": {
+            "label": "postcode kort",
+            "format": "text"
+          },
+          "street": {
+            "label": "street",
+            "format": "text"
+          },
+          "living_area": {
+            "label": "living area",
+            "format": "number"
+          },
+          "volume": {
+            "label": "volume",
+            "format": "number"
+          },
+          "rooms": {
+            "label": "rooms",
+            "format": "number"
+          },
+          "bedrooms": {
+            "label": "bedrooms",
+            "format": "number"
+          },
+          "bathrooms": {
+            "label": "bathrooms",
+            "format": "number"
+          },
+          "property_type": {
+            "label": "property type",
+            "format": "text"
+          },
+          "energy_label": {
+            "label": "energy label",
+            "format": "text"
+          },
+          "status": {
+            "label": "status",
+            "format": "text"
+          },
+          "location_type": {
+            "label": "location type",
+            "format": "text"
+          },
+          "parking": {
+            "label": "parking",
+            "format": "text"
+          },
+          "aantal_fotos": {
+            "label": "aantal fotos",
+            "format": "number"
+          },
+          "hoofdfoto": {
+            "label": "hoofdfoto",
+            "format": "image"
+          },
+          "image_link": {
+            "label": "image link",
+            "format": "link"
+          },
+          "additional_image_link": {
+            "label": "additional image link",
+            "format": "link"
+          },
+          "imagesalttext": {
+            "label": "imagesalttext",
+            "format": "text"
+          },
+          "imagescaption": {
+            "label": "imagescaption",
+            "format": "text"
+          },
+          "imagesfilename": {
+            "label": "imagesfilename",
+            "format": "text"
+          },
+          "imagesid": {
+            "label": "imagesid",
+            "format": "text"
+          },
+          "imagespath": {
+            "label": "imagespath",
+            "format": "text"
+          },
+          "imagestitle": {
+            "label": "imagestitle",
+            "format": "text"
+          },
+          "foto_1": {
+            "label": "foto 1",
+            "format": "image"
+          },
+          "foto_2": {
+            "label": "foto 2",
+            "format": "image"
+          },
+          "foto_3": {
+            "label": "foto 3",
+            "format": "image"
+          },
+          "foto_4": {
+            "label": "foto 4",
+            "format": "image"
+          },
+          "foto_5": {
+            "label": "foto 5",
+            "format": "image"
+          },
+          "foto_6": {
+            "label": "foto 6",
+            "format": "image"
+          },
+          "foto_7": {
+            "label": "foto 7",
+            "format": "image"
+          },
+          "foto_8": {
+            "label": "foto 8",
+            "format": "image"
+          },
+          "foto_9": {
+            "label": "foto 9",
+            "format": "text"
+          },
+          "foto_10": {
+            "label": "foto 10",
+            "format": "text"
+          },
+          "foto_11": {
+            "label": "foto 11",
+            "format": "text"
+          },
+          "foto_12": {
+            "label": "foto 12",
+            "format": "text"
+          },
+          "woning_aangebodensinds": {
+            "label": "woning aangebodensinds",
+            "format": "text"
+          },
+          "woning_aantal_badkamers": {
+            "label": "woning aantal badkamers",
+            "format": "number"
+          },
+          "woning_aantal_kamers": {
+            "label": "woning aantal kamers",
+            "format": "number"
+          },
+          "woning_aantal_slaapkamers": {
+            "label": "woning aantal slaapkamers",
+            "format": "number"
+          },
+          "woning_beschrijving_kort": {
+            "label": "woning beschrijving kort",
+            "format": "text"
+          },
+          "woning_beschrijving_lang": {
+            "label": "woning beschrijving lang",
+            "format": "text"
+          },
+          "woning_bouw": {
+            "label": "woning bouw",
+            "format": "text"
+          },
+          "woning_energielabel": {
+            "label": "woning energielabel",
+            "format": "text"
+          },
+          "woning_inhoud": {
+            "label": "woning inhoud",
+            "format": "number"
+          },
+          "woning_isolatie": {
+            "label": "woning isolatie",
+            "format": "text"
+          },
+          "woning_kamerofwoning": {
+            "label": "woning kamerofwoning",
+            "format": "text"
+          },
+          "woning_latitude": {
+            "label": "woning latitude",
+            "format": "number"
+          },
+          "woning_longitude": {
+            "label": "woning longitude",
+            "format": "number"
+          },
+          "woning_ligging": {
+            "label": "woning ligging",
+            "format": "text"
+          },
+          "woning_parkeren": {
+            "label": "woning parkeren",
+            "format": "text"
+          },
+          "woning_plaats": {
+            "label": "woning plaats",
+            "format": "text"
+          },
+          "woning_postcode": {
+            "label": "woning postcode",
+            "format": "text"
+          },
+          "woning_provincie": {
+            "label": "woning provincie",
+            "format": "text"
+          },
+          "woning_regio": {
+            "label": "woning regio",
+            "format": "text"
+          },
+          "woning_schuur": {
+            "label": "woning schuur",
+            "format": "text"
+          },
+          "woning_soort": {
+            "label": "woning soort",
+            "format": "text"
+          },
+          "woning_status": {
+            "label": "woning status",
+            "format": "text"
+          },
+          "woning_straat": {
+            "label": "woning straat",
+            "format": "text"
+          },
+          "woning_type": {
+            "label": "woning type",
+            "format": "text"
+          },
+          "woning_uitgelichteafbeelding": {
+            "label": "woning uitgelichteafbeelding",
+            "format": "number"
+          },
+          "woning_woonoppervlakte": {
+            "label": "woning woonoppervlakte",
+            "format": "number"
+          },
+          "algemeen_intro_tekst": {
+            "label": "algemeen intro tekst",
+            "format": "text"
+          },
+          "algemeen_intro_titel": {
+            "label": "algemeen intro titel",
+            "format": "text"
+          },
+          "blog_intro": {
+            "label": "blog intro",
+            "format": "text"
+          },
+          "cmplz_hide_cookiebanner": {
+            "label": "cmplz hide cookiebanner",
+            "format": "text"
+          },
+          "commentstatus": {
+            "label": "commentstatus",
+            "format": "text"
+          },
+          "logo_link": {
+            "label": "logo link",
+            "format": "text"
+          },
+          "tbgroot_tekst": {
+            "label": "tbgroot tekst",
+            "format": "text"
+          },
+          "tbgroot_titel": {
+            "label": "tbgroot titel",
+            "format": "text"
+          },
+          "template": {
+            "label": "template",
+            "format": "text"
+          },
+          "description_title": {
+            "label": "description title",
+            "format": "text"
+          },
+          "price_formatted": {
+            "label": "price formatted",
+            "format": "text"
+          },
+          "offering_type": {
+            "label": "offering type",
+            "format": "text"
+          },
+          "construction_year": {
+            "label": "construction year",
+            "format": "number"
+          },
+          "construction_type": {
+            "label": "construction type",
+            "format": "text"
+          },
+          "house_type": {
+            "label": "house type",
+            "format": "text"
+          },
+          "broker_name": {
+            "label": "broker name",
+            "format": "text"
+          },
+          "broker_id": {
+            "label": "broker id",
+            "format": "text"
+          },
+          "broker_office_id": {
+            "label": "broker office id",
+            "format": "text"
+          },
+          "photo_urls": {
+            "label": "photo urls",
+            "format": "text"
+          },
+          "photos": {
+            "label": "photos",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}
