@@ -77,7 +77,7 @@ def _characteristic_map(sections: Any) -> dict[str, Any]:
     values: dict[str, Any] = {}
 
     def visit(items: Any) -> None:
-        if not isinstance(items, list):
+        if not isinstance(items, (list, tuple)):
             return
         for item in items:
             if not isinstance(item, dict):
@@ -87,7 +87,7 @@ def _characteristic_map(sections: Any) -> dict[str, Any]:
                 values[label] = item["value"]
             visit(item.get("children"))
 
-    if isinstance(sections, list):
+    if isinstance(sections, (list, tuple)):
         for section in sections:
             if isinstance(section, dict):
                 visit(section.get("items"))
