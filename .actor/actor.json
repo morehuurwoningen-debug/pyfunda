@@ -11,5 +11,8 @@
   "output": "./output_schema.json",
   "defaultMemoryMbytes": 1024,
   "minMemoryMbytes": 512,
-  "maxMemoryMbytes": 4096
+  "maxMemoryMbytes": 4096,
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
 }
