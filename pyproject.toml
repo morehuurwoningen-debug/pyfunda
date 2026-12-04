@@ -43,6 +43,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
+    "apify>=2.0.0",
     "curl-cffi>=0.14.0",
     "tls-client>=1.0.1",
     "typing_extensions>=4.0.0",
