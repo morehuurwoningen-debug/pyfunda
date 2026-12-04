@@ -16,8 +16,16 @@
       "type": "string",
       "description": "Kies huurwoningen, koopwoningen of verkochte woningen.",
       "editor": "select",
-      "enum": ["rent", "buy", "sold"],
-      "enumTitles": ["Huur", "Koop", "Verkocht"],
+      "enum": [
+        "rent",
+        "buy",
+        "sold"
+      ],
+      "enumTitles": [
+        "Huur",
+        "Koop",
+        "Verkocht"
+      ],
       "default": "rent"
     },
     "maxItems": {
@@ -37,42 +45,50 @@
     "minPrice": {
       "title": "Minimale prijs",
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Ondergrens van de huur- of koopprijs in euro's."
     },
     "maxPrice": {
       "title": "Maximale prijs",
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Bovengrens van de huur- of koopprijs in euro's."
     },
     "minArea": {
       "title": "Minimale woonoppervlakte (m²)",
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Minimale woonoppervlakte in vierkante meters."
     },
     "maxArea": {
       "title": "Maximale woonoppervlakte (m²)",
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Maximale woonoppervlakte in vierkante meters."
     },
     "minRooms": {
       "title": "Minimaal aantal kamers",
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Minimum aantal kamers."
     },
     "maxRooms": {
       "title": "Maximaal aantal kamers",
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Maximum aantal kamers."
     },
     "minBedrooms": {
       "title": "Minimaal aantal slaapkamers",
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Minimum aantal slaapkamers."
     },
     "maxBedrooms": {
       "title": "Maximaal aantal slaapkamers",
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Maximum aantal slaapkamers."
     },
     "objectType": {
       "title": "Woningtype",
@@ -81,7 +97,10 @@
       "editor": "select",
       "items": {
         "type": "string",
-        "enum": ["house", "apartment"]
+        "enum": [
+          "house",
+          "apartment"
+        ]
       },
       "uniqueItems": true
     },
@@ -91,31 +110,73 @@
       "editor": "select",
       "items": {
         "type": "string",
-        "enum": ["A++++", "A+++", "A++", "A+", "A", "B", "C", "D", "E", "F", "G"]
+        "enum": [
+          "A++++",
+          "A+++",
+          "A++",
+          "A+",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ]
       },
-      "uniqueItems": true
+      "uniqueItems": true,
+      "description": "Filter op een of meer energielabels. Laat leeg om niet op energielabel te filteren."
     },
     "constructionType": {
       "title": "Soort bouw",
       "type": "string",
       "editor": "select",
-      "enum": ["existing", "new"],
-      "enumTitles": ["Bestaande bouw", "Nieuwbouw"]
+      "enum": [
+        "existing",
+        "new"
+      ],
+      "enumTitles": [
+        "Bestaande bouw",
+        "Nieuwbouw"
+      ],
+      "description": "Filter op bestaande bouw of nieuwbouw."
     },
     "status": {
       "title": "Beschikbaarheid",
       "type": "string",
       "editor": "select",
-      "enum": ["available", "negotiations"],
-      "enumTitles": ["Beschikbaar", "Onderhandeling"]
+      "enum": [
+        "available",
+        "negotiations"
+      ],
+      "enumTitles": [
+        "Beschikbaar",
+        "Onderhandeling"
+      ],
+      "description": "Filter op beschikbare woningen of woningen in onderhandeling."
     },
     "sort": {
       "title": "Sortering",
       "type": "string",
       "editor": "select",
-      "enum": ["newest", "oldest", "price_asc", "price_desc", "area_asc", "area_desc"],
-      "enumTitles": ["Nieuwste eerst", "Oudste eerst", "Prijs oplopend", "Prijs aflopend", "Oppervlakte oplopend", "Oppervlakte aflopend"],
-      "default": "newest"
+      "enum": [
+        "newest",
+        "oldest",
+        "price_asc",
+        "price_desc",
+        "area_asc",
+        "area_desc"
+      ],
+      "enumTitles": [
+        "Nieuwste eerst",
+        "Oudste eerst",
+        "Prijs oplopend",
+        "Prijs aflopend",
+        "Oppervlakte oplopend",
+        "Oppervlakte aflopend"
+      ],
+      "default": "newest",
+      "description": "Bepaal de sorteervolgorde van de Funda-zoekresultaten."
     },
     "requestIntervalSeconds": {
       "title": "Pauze tussen verzoeken (seconden)",
@@ -130,8 +191,11 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 3,
-      "default": 2
+      "default": 2,
+      "description": "Maximum aantal retries bij tijdelijke netwerk- of serverfouten."
     }
   },
-  "required": ["location"]
+  "required": [
+    "location"
+  ]
 }
