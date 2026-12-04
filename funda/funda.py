@@ -578,6 +578,9 @@ class Funda:
             f"{WEB_SEARCH_BASE}/{offering_path}/",
             params=params,
             timeout=self.timeout,
+            # Funda's web edge intermittently resets HTTP/2 streams from
+            # hosted scraper environments. Force HTTP/1.1 for this fallback.
+            http_version="v1",
         )
         if response.status_code != 200:
             detail = getattr(response, "text", "")[:200]
