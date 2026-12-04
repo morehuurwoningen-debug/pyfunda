@@ -75,6 +75,7 @@ class Funda:
     max_retries: int = DEFAULT_MAX_RETRIES
     retry_backoff: float = 0.5
     min_request_interval: float = 0.5
+    proxy_url: str | None = None
 
     _transport: _FundaTransport = field(init=False, repr=False)
     _parallel_runner: _ParallelRunner["Funda"] | None = field(default=None, init=False, repr=False)
@@ -92,7 +93,14 @@ class Funda:
     def web_session(self) -> Any:
         """Lazily create a browser-impersonating session for web search."""
         if self._web_session is None:
-            self._web_session = curl_requests.Session(impersonate="chrome124")
+            self._web_session = curl_requests.Session(
+                impersonate="chrome124",
+                proxies=(
+                    {"http": self.proxy_url, "https": self.proxy_url}
+                    if self.proxy_url
+                    else None
+                ),
+            )
             self._web_session.headers.update(
                 {
                     "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
