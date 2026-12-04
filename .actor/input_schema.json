@@ -1,0 +1,137 @@
+{
+  "title": "MoreHuurwoningen Funda Scraper",
+  "description": "Zoek huur- of koopwoningen op Funda. Begin met een beperkte maxItems-waarde om de verbinding en gegevenskwaliteit te controleren.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "location": {
+      "title": "Locatie",
+      "type": "string",
+      "description": "Plaatsnaam of Funda-gebieds-ID, bijvoorbeeld amsterdam of almere.",
+      "editor": "textfield",
+      "default": "amsterdam"
+    },
+    "category": {
+      "title": "Aanbod",
+      "type": "string",
+      "description": "Kies huurwoningen, koopwoningen of verkochte woningen.",
+      "editor": "select",
+      "enum": ["rent", "buy", "sold"],
+      "enumTitles": ["Huur", "Koop", "Verkocht"],
+      "default": "rent"
+    },
+    "maxItems": {
+      "title": "Maximum aantal woningen",
+      "type": "integer",
+      "description": "Begrenzing per run. Maximum 300 om onbedoeld grote runs te voorkomen.",
+      "minimum": 1,
+      "maximum": 300,
+      "default": 30
+    },
+    "fetchDetails": {
+      "title": "Volledige woningdetails ophalen",
+      "type": "boolean",
+      "description": "Haalt per zoekresultaat de detailgegevens op, waaronder kenmerken en beschikbare media. Dit veroorzaakt extra verzoeken.",
+      "default": true
+    },
+    "minPrice": {
+      "title": "Minimale prijs",
+      "type": "integer",
+      "minimum": 0
+    },
+    "maxPrice": {
+      "title": "Maximale prijs",
+      "type": "integer",
+      "minimum": 0
+    },
+    "minArea": {
+      "title": "Minimale woonoppervlakte (m²)",
+      "type": "integer",
+      "minimum": 0
+    },
+    "maxArea": {
+      "title": "Maximale woonoppervlakte (m²)",
+      "type": "integer",
+      "minimum": 0
+    },
+    "minRooms": {
+      "title": "Minimaal aantal kamers",
+      "type": "integer",
+      "minimum": 0
+    },
+    "maxRooms": {
+      "title": "Maximaal aantal kamers",
+      "type": "integer",
+      "minimum": 0
+    },
+    "minBedrooms": {
+      "title": "Minimaal aantal slaapkamers",
+      "type": "integer",
+      "minimum": 0
+    },
+    "maxBedrooms": {
+      "title": "Maximaal aantal slaapkamers",
+      "type": "integer",
+      "minimum": 0
+    },
+    "objectType": {
+      "title": "Woningtype",
+      "type": "array",
+      "description": "Laat leeg voor alle ondersteunde woningtypen.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["house", "apartment"]
+      },
+      "uniqueItems": true
+    },
+    "energyLabel": {
+      "title": "Energielabel",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["A++++", "A+++", "A++", "A+", "A", "B", "C", "D", "E", "F", "G"]
+      },
+      "uniqueItems": true
+    },
+    "constructionType": {
+      "title": "Soort bouw",
+      "type": "string",
+      "editor": "select",
+      "enum": ["existing", "new"],
+      "enumTitles": ["Bestaande bouw", "Nieuwbouw"]
+    },
+    "status": {
+      "title": "Beschikbaarheid",
+      "type": "string",
+      "editor": "select",
+      "enum": ["available", "negotiations"],
+      "enumTitles": ["Beschikbaar", "Onderhandeling"]
+    },
+    "sort": {
+      "title": "Sortering",
+      "type": "string",
+      "editor": "select",
+      "enum": ["newest", "oldest", "price_asc", "price_desc", "area_asc", "area_desc"],
+      "enumTitles": ["Nieuwste eerst", "Oudste eerst", "Prijs oplopend", "Prijs aflopend", "Oppervlakte oplopend", "Oppervlakte aflopend"],
+      "default": "newest"
+    },
+    "requestIntervalSeconds": {
+      "title": "Pauze tussen verzoeken (seconden)",
+      "type": "number",
+      "description": "Beperkt de verzoekfrequentie. Houd een rustige instelling aan.",
+      "minimum": 0.5,
+      "maximum": 5,
+      "default": 1
+    },
+    "maxRetries": {
+      "title": "Maximaal aantal retries",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "default": 2
+    }
+  },
+  "required": ["location"]
+}
